@@ -133,6 +133,23 @@ video {
   --swiper-pagination-top: 0;
 }
 
+.back-to-start {
+  position: fixed;
+  top: 20px;
+  right: 140px;
+  z-index: 100;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.swiper.about-open .back-to-start {
+  display: none;
+}
+
 .name {
   position: fixed;
 

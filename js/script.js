@@ -22,8 +22,13 @@ const swiper = new Swiper(".swiper", {
 });
 
 const swiperWrapper = document.querySelector(".swiper-wrapper");
+const backToStartButton = document.querySelector(".back-to-start");
 const name = document.querySelector(".name");
 let previousSlide = null;
+
+backToStartButton.addEventListener("click", () => {
+  swiper.slideToLoop(0);
+});
 
 swiperWrapper.addEventListener("click", (event) => {
   // Klicks auf Bedienelemente innerhalb des Wrappers sollen nicht navigieren.
