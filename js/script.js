@@ -34,8 +34,8 @@ swiperWrapper.addEventListener("click", (event) => {
   // Klicks auf Bedienelemente innerhalb des Wrappers sollen nicht navigieren.
   if (event.target.closest("a, button")) return;
 
-  const containerWidth = swiperWrapper.offsetWidth;
-  const clickX = event.clientX - swiperWrapper.getBoundingClientRect().left;
+  const containerWidth = swiper.el.clientWidth;
+  const clickX = event.clientX - swiper.el.getBoundingClientRect().left;
 
   if (clickX < containerWidth / 2) {
     swiper.slidePrev();
@@ -51,7 +51,9 @@ name.addEventListener("click", (event) => {
     previousSlide = swiper.realIndex;
     swiper.el.classList.add("about-open");
     name.classList.add("is-about-open");
-    const aboutSlide = swiper.slides.find((slide) => slide.dataset.hash === "ueber");
+    const aboutSlide = swiper.slides.find(
+      (slide) => slide.dataset.hash === "ueber",
+    );
     swiper.slideToLoop(Number(aboutSlide.dataset.swiperSlideIndex));
     return;
   }

@@ -10,6 +10,7 @@ body {
   font-weight: 400;
 
   font-style: normal;
+  font-size: 17px;
 }
 
 img {
@@ -144,6 +145,11 @@ video {
   color: white;
   font: inherit;
   cursor: pointer;
+}
+
+.back-to-start:hover,
+.name:hover {
+  color: #d9d7d7;
 }
 
 .swiper.about-open .back-to-start {
