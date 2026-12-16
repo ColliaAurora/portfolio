@@ -23,11 +23,42 @@ const swiper = new Swiper(".swiper", {
 
 const swiperWrapper = document.querySelector(".swiper-wrapper");
 const backToStartButton = document.querySelector(".back-to-start");
+const languageButtons = document.querySelectorAll(".language-button");
+const localizedImages = document.querySelectorAll(
+  "img[data-de-src][data-fr-src]",
+);
 const name = document.querySelector(".name");
 let previousSlide = null;
 
 backToStartButton.addEventListener("click", () => {
   swiper.slideToLoop(0);
+});
+
+function setLanguage(language) {
+  localizedImages.forEach((image) => {
+    image.src = image.dataset[`${language}Src`];
+  });
+
+  languageButtons.forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.language === language),
+    );
+  });
+
+  document.documentElement.lang = language;
+  backToStartButton.textContent = backToStartButton.dataset[`${language}Label`];
+  backToStartButton.setAttribute(
+    "aria-label",
+    language === "fr" ? "Retour à la première page" : "Zur ersten Seite",
+  );
+  swiper.update();
+}
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.language);
+  });
 });
 
 swiperWrapper.addEventListener("click", (event) => {

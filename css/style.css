@@ -134,11 +134,23 @@ video {
   --swiper-pagination-top: 0;
 }
 
-.back-to-start {
+.top-controls {
   position: fixed;
   top: 20px;
   right: 140px;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.language-switch {
+  display: flex;
+  gap: 10px;
+}
+
+.language-button,
+.back-to-start {
   padding: 0;
   border: 0;
   background: transparent;
@@ -147,13 +159,26 @@ video {
   cursor: pointer;
 }
 
+.language-button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .back-to-start:hover,
+.language-button:hover,
 .name:hover {
   color: #d9d7d7;
 }
 
 .swiper.about-open .back-to-start {
   display: none;
+}
+
+@media (max-width: 520px) {
+  .top-controls {
+    top: 56px;
+    right: 20px;
+  }
 }
 
 .name {
